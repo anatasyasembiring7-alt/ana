@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Ana& Raka</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Allura&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0b2447;--mid:#3a6ea5;--sky:#a5d7e8;--ice:#eaf6fb;--gold:#d4b46a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:sans-serif;background:var(--ice);color:var(--navy);text-align:center}
+  h1,h2,h3{font-family:'Playfair Display',serif}
+  .script{font-family:'Allura',cursive;font-weight:400;font-size:clamp(3.5rem,12vw,6rem)}
+  section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:60px 20px;gap:14px}
+  .dark{background:linear-gradient(var(--navy),var(--mid));color:#fff}
+  small{letter-spacing:3px;color:var(--gold);font-size:.75rem}
+  button,.btn{background:var(--gold);color:var(--navy);border:0;border-radius:50px;padding:12px 30px;
+    font-weight:bold;cursor:pointer;text-decoration:none}
+  #cover{position:fixed;inset:0;z-index:9;transition:transform 1s}
+  #cover.hide{transform:translateY(-100%)}
+  .ticket{display:flex;width:100%;max-width:640px;background:#fff;color:var(--navy);border-radius:16px;
+    overflow:hidden;text-align:left}
+  .ticket div{flex:1;padding:22px}
+  .ticket .stub{flex:0 0 130px;background:var(--sky);border-left:3px dashed #fff;text-align:center}
+  .cd span{display:inline-block;width:80px;padding:16px 0;margin:4px;border:2px solid var(--gold);
+    border-radius:50%;font:1.6rem 'Playfair Display'}
+  input,textarea{width:100%;max-width:400px;padding:12px;border:1px solid var(--sky);border-radius:10px;font:inherit}
+  .wave{position:absolute;bottom:0;left:0;width:200%;height:90px;animation:w 10s linear infinite}
+  @keyframes w{to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+
+
+<section id="cover" class="dark">
+  <small>WEDDING JOURNEY</small>
+  <h1 class="script">Ana &amp; Raka</h1>
+  <p>Kepada Yth. <b id="tamu">Nama Tamu</b></p>
+  <button onclick="cover.classList.add('hide')">Buka Undangan</button>
+  <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#a5d7e8" d="M0 60C150 120 300 0 450 60s300 60 450 0 300 0 300 0V120H0Zm1200 0c150 60 300-60 450 0s300 60 450 0 300 0 300 0V120H1200Z"/></svg>
+</section>
+
+
+<section class="dark">
+  <small>KAMI AKAN MENIKAH</small>
+  <h1 class="script">Ana &amp; Raka</h1>
+  <p>Sabtu, 13 Maret 2033</p>
+  <div class="cd" id="cd"></div>
+</section>
+
+<section>
+  <small>THE COUPLE</small>
+  <h2>Dua Hati, Satu Tujuan</h2>
+  <h3>👰 Anatasya</h3><p>Putri dari Bpk. Maha &amp; Ibu Tarigan</p>
+  <h3>🤵 Raka Mahendra</h3><p>Putra dari Bpk. Bayu &amp; Ibu Dewi</p>
+</section>
+
+<section class="dark">
+  <small>BOARDING PASS</small>
+  <h2>Tujuan: Selamanya</h2>
+  <div class="ticket"><div><small>PEMBERKATAN KUDUS</small><h3>GEREJA GSRI PSR 1</h3>
+    <p>13 Mar 2033 · 08.00 WIB</p></div>
+    <div class="stub"><small>GATE</small><h2>A</h2></div></div>
+  <div class="ticket"><div><small>RESEPSI</small><h3>Ballroom Samudra</h3>
+    <p>13 Mar 2033 · 11.00 WIB</p></div>
+    <div class="stub"><small>GATE</small><h2>B</h2></div></div>
+  <a class="btn" target="_blank" href="https://maps.google.com/?q=Bandung">📍 Lihat Peta</a>
+</section>
+
+
+<section>
+  <small>RSVP</small>
+  <h2>Konfirmasi Kehadiran</h2>
+  <input id="nama" placeholder="Nama Anda">
+  <textarea id="pesan" rows="3" placeholder="Ucapan &amp; doa"></textarea>
+  <button onclick="kirim()">Kirim via WhatsApp</button>
+  <h3 style="margin-top:30px">Tanda Kasih</h3>
+  <p>BCA <b id="rek">1234567890</b> a.n. Anatasya</p>
+  <button onclick="navigator.clipboard.writeText(rek.textContent)">Salin Rekening</button>
+</section>
+
+<script>
+  const TANGGAL = new Date('2027-03-13T08:00:00+07:00');
+  const WA = '6281234567890';
+
+  
+  const to = new URLSearchParams(location.search).get('to');
+  if (to) tamu.textContent = to;
+
+  setInterval(() => {
+    const s = Math.max(0, TANGGAL - new Date()) / 1000;
+    cd.innerHTML = [s/86400, s%86400/3600, s%3600/60, s%60]
+      .map(n => `<span>${Math.floor(n)}</span>`).join('') + '<br><small>HARI · JAM · MENIT · DETIK</small>';
+  }, 1000);
+
+  
+  function kirim() {
+    const t = `Halo, saya ${nama.value}, insyaAllah hadir.\n${pesan.value}`;
+    open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`);
+  }
+</script>
+</body>
+</html>
